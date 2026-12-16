@@ -4,31 +4,35 @@
 
 ![Python](https://img.shields.io/badge/Python-134B49?style=flat-square) ![MySQL](https://img.shields.io/badge/MySQL-134B49?style=flat-square) ![SQL](https://img.shields.io/badge/SQL-134B49?style=flat-square) ![Power BI](https://img.shields.io/badge/Power%20BI-AD431D?style=flat-square) ![DAX](https://img.shields.io/badge/DAX-AD431D?style=flat-square) ![Excel](https://img.shields.io/badge/Excel-35484A?style=flat-square) ![Jupyter](https://img.shields.io/badge/Jupyter-35484A?style=flat-square)
 
-**Which delivery problems warrant intervention, and what would an improvement have to achieve to justify its cost?** I built DecisionOS to investigate that question using historical orders from Olist, a Brazilian e-commerce marketplace.
+**Should a marketplace pay to prevent late deliveries?** I analysed 99,441 Olist orders and found a two-star review gap between late and on-time deliveries. I would hold funding and investigate Rio de Janeiro first. Even the highest state late rate fell short of the proposed intervention’s break-even point.
 
-I traced orders from purchase to delivery, reconciled item charges with recorded payments, and compared review scores under two definitions of lateness. I then built a Power BI report for investigating patterns and an Excel workbook for testing the assumptions behind a proposed intervention.
-
-[Findings](#what-i-found) · [Dashboard tour](#dashboard-tour) · [Excel simulator](#excel-business-scenario-simulator) · [Validation](#validation-and-limitations) · [Setup](docs/setup.md)
-
-| Marketplace coverage | Analytical model | Decision tools |
-|---|---|---|
-| **99,441 orders** across over **1.5 million source records** | Nine Python notebooks, nine MySQL tables and eight analytical views | **50 DAX measures**, eight interactive pages and **114 verified Excel formulas** |
-
-**My recommendation is to pilot a targeted delivery change.** Late orders received substantially lower ratings, but a marketplace-wide intervention would cost more than its assumed benefits under the base case. I would measure the value of each avoided delay before expanding the programme.
+[Executive brief](docs/executive-brief.md) · [State economics](docs/delivery-economics.md) · [Dashboard tour](#dashboard-tour) · [Excel simulator](#excel-business-scenario-simulator) · [Validation](#validation-and-limitations) · [Setup](docs/setup.md)
 
 ![Executive Overview with delivered merchandise, placed orders, on-time deliveries and review scores](screenshots/dashboard/Executive%20Overview.png)
 
 ## What I found
 
+| Business question | Finding |
+|---|---|
+| How often did orders miss the promise? | **6,534 of 96,470** eligible deliveries arrived after the promised day. Timestamp comparison adds 1,292 same-day arrivals. |
+| How did customers rate late orders? | **2.27 vs 4.29 stars** on reviewed orders. The association alone cannot tell us how ratings would change after an intervention. |
+| Would targeting a state cover costs? | **0 of 27** destinations reached the 31.25% break-even late rate. Rio recorded 1,495 delays on 12,350 deliveries. At the assumed 20% reduction and BRL 8 per avoidance, Rio could support about BRL 0.19 per order against a proposed BRL 0.50. |
+| Where did payments diverge from item charges? | **BRL 162,591.95** of the BRL 165,318.88 difference came from 775 orders with payments but no item records. |
+
+<details>
+<summary>Operational recommendations, repeat purchases and sales concentration</summary>
+
 | Decision | Evidence | What I would do |
 |---|---|---|
 | How should operations measure lateness? | Of 96,470 eligible deliveries, 6,534 arrived after the promised day. Comparing timestamps classified another 1,292 as late, even though they arrived on that day. | Use the calendar rule for a day-level customer promise. Retain timestamps for investigating operational delays. |
-| Where should the team investigate customer experience? | Among reviewed deliveries, late orders averaged 2.27 stars and on-time orders 4.29. Low ratings occurred on 62.36% of late orders and 9.23% of on-time orders. | Compare handoff and transit delays by seller and destination, prioritizing high-volume segments. Pilot a targeted change before attributing any improvement to it. |
+| Where should the team investigate customer experience? | Among reviewed deliveries, late orders averaged 2.27 stars and on-time orders 4.29. Low ratings occurred on 62.36% of late orders and 9.23% of on-time orders. | Compare handoff and transit delays by seller and destination, prioritizing high-volume segments. Check current route economics before funding a controlled trial. |
 | Is a broad intervention justified? | At the modelled 20% relative reduction, BRL 8 benefit per avoidance and BRL 0.50 cost per eligible order, hypothetical net value is **−BRL 37,780.60**. | Estimate the benefit from observed support and retention outcomes. At this reduction and cost, the model needs about BRL 36.91 per avoided late delivery to break even. |
 | What explains the payment difference? | The BRL 165,318.88 overall difference includes BRL 162,591.95 of payments on 775 orders without item records. | Investigate those orders by status and source completeness before interpreting the difference as a business loss. |
 
 | How much repeat purchasing is visible? | 2,997 of 96,096 buyers placed multiple orders (3.12%). Requiring multiple delivered orders gives 2,801 of 93,358 (3.00%). | Track second purchases at the same cohort age. Short observation windows can make recent buyers look less loyal. |
 | Where is merchandise value concentrated? | At the default Top 10 setting, leading categories account for 62.4% of delivered merchandise and leading sellers for 13.3%. | Start with the largest categories, then compare sellers within each one. A seller-only programme would reach a smaller share of sales. |
+
+</details>
 
 ### Following the money
 
@@ -45,6 +49,11 @@ Across **all order statuses**, recorded payments totalled BRL 16,008,872.12. Sub
 The first investigation belongs with the payment-only orders. Treating the entire difference as a pricing error would obscure the much smaller matched-order gap.
 
 ## Data and architecture
+
+| Data and analysis | Reporting | Quality assurance |
+|---|---|---|
+| 1.5M+ source records · 9 notebooks · 9 MySQL tables · 8 views | 50 DAX measures · 8 interactive pages | 82 reconciled comparisons · 114 verified Excel formulas |
+
 
 The [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) contains nine files covering 2016–2018. I worked with 99,441 orders, 112,650 item rows, 103,886 payment records and 99,224 review responses. The remaining files describe customers, products, sellers, category translations and locations.
 
@@ -96,49 +105,70 @@ Open the [editable Power BI project](powerbi/DecisionOS.pbip) in Desktop. Downlo
 
 Start with the order funnel. Placed orders and delivered merchandise use different populations, so I check status before investigating a monthly change. Select Watches Gifts and follow the change in the monthly trend.
 
-![01 · Executive Overview](screenshots/dashboard/Executive%20Overview.png)
+[View Executive Overview at full size](screenshots/dashboard/Executive%20Overview.png)
 
-### 02 · Sales and Revenue Analytics
+<details>
+<summary>02 · Sales and Revenue Analytics</summary>
 
 Use the status breakdown to decide whether a difference belongs in the commercial trend or the payment reconciliation. Compare merchandise, freight and recorded payments by order status.
 
 ![02 · Sales and Revenue Analytics](screenshots/dashboard/Sales%20and%20Revenue%20Analytics.png)
 
-### 03 · Customer Intelligence
+</details>
+
+<details>
+<summary>03 · Customer Intelligence</summary>
 
 Read across a cohort row to follow the same buyers over time. Compare cohorts down a single month-of-age column to hold follow-up constant. Compare buyer counts, repeat purchases and retention by acquisition cohort.
 
 ![03 · Customer Intelligence](screenshots/dashboard/Customer%20Intelligence.png)
 
-### 04 · Product and Category Performance
+</details>
+
+<details>
+<summary>04 · Product and Category Performance</summary>
 
 A category can contribute substantial value through many small baskets. Compare value and distinct orders before selecting products for review. Drill through from a category and expand its product rows.
 
 ![04 · Product and Category Performance](screenshots/dashboard/Product%20and%20Category%20Performance.png)
 
-### 05 · Seller Performance
+</details>
+
+<details>
+<summary>05 · Seller Performance</summary>
 
 Use seller volume alongside service levels to distinguish a high-impact delay problem from a volatile rate on a handful of orders. Change Top N to compare seller concentration and on-time performance.
 
 ![05 · Seller Performance](screenshots/dashboard/Seller%20Performance.png)
 
-### 06 · Logistics and Delivery Analytics
+</details>
+
+<details>
+<summary>06 · Logistics and Delivery Analytics</summary>
 
 Separate time before carrier handoff from time in transit to decide which part of the delivery process to investigate. Compare delivery duration, late volumes and individual orders.
 
 ![06 · Logistics and Delivery Analytics](screenshots/dashboard/Logistics%20and%20Delivery%20Analytics.png)
 
-### 07 · Customer Satisfaction
+</details>
+
+<details>
+<summary>07 · Customer Satisfaction</summary>
 
 Check how many orders received feedback before interpreting the rating distribution. The review sample may differ from all deliveries. Inspect response coverage, rating mix and delivery timing.
 
 ![07 · Customer Satisfaction](screenshots/dashboard/Customer%20Satisfaction.png)
 
-### 08 · Business Scenario Simulator
+</details>
+
+<details>
+<summary>08 · Business Scenario Simulator</summary>
 
 The waterfall separates the price effect from the effect of changing volume at the new price. Use it to discuss how much demand could fall before the price increase stops helping. Change price and volume, inspect the waterfall and reset both controls.
 
 ![08 · Business Scenario Simulator](screenshots/dashboard/Business%20Scenario%20Simulator.png)
+
+</details>
 
 ## Excel business scenario simulator
 
