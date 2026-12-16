@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "3b7f8a08f2eb238ed16c",
+  "displayName": "Exact - Scenario impact",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "e3db5e3ac6195671d586",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

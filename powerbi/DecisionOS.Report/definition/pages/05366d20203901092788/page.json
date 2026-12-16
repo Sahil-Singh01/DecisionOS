@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "05366d20203901092788",
+  "displayName": "Exact - Recorded payments",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "893d0991307ee6cb9471",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

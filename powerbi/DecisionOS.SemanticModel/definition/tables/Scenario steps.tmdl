@@ -1,0 +1,31 @@
+table 'Scenario steps'
+	lineageTag: 57d72c1d-e8e3-4658-b0eb-6b8009a7d00e
+
+	measure 'Scenario change' = DIVIDE([Scenario impact], [Delivered merchandise value])
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: a1ad57fc-dcff-43c8-98e0-472500bd16c3
+
+	measure 'Scenario interpretation' =
+			VAR Delta = [Scenario change]
+			RETURN IF(ISBLANK(Delta), "No delivered value in scope",
+			    SWITCH(TRUE(), ABS(Delta)<0.00000001, "Matches baseline",
+			    FORMAT(ABS(Delta),"0.00%","pt-BR") & IF(Delta>0," above baseline"," below baseline")))
+		lineageTag: f80fe149-ce16-4747-807c-946c6c574f66
+
+	measure 'Bridge value' =
+			VAR BaseValue = [Delivered merchandise value]
+			VAR PriceEffect = BaseValue * SELECTEDVALUE('Price change'[Percent],0)/100
+			RETURN SWITCH(SELECTEDVALUE('Scenario steps'[Step]), "Baseline",BaseValue,"Price",PriceEffect,"Volume",[Scenario impact]-PriceEffect,[Scenario merchandise value])
+		formatString: "R$" #,##0.00
+		lineageTag: 3c88db29-77c2-42f9-ba03-06a38704502a
+
+	column Step
+		dataType: string
+		lineageTag: 79611e72-1cd0-4e2c-be04-c998d8abeb93
+		summarizeBy: none
+		sourceColumn: [Step]
+
+	partition 'Scenario steps' = calculated
+		mode: import
+		source = DATATABLE("Step", STRING, {{"Baseline"},{"Price"},{"Volume"}})
+

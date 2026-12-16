@@ -1,0 +1,65 @@
+table Products
+	lineageTag: 98249b15-e8e3-5d4d-808a-9c47af654023
+
+	measure 'Category rank' = IF(ISINSCOPE(Products[Category]) && NOT ISBLANK([Delivered merchandise value]),RANKX(ALLSELECTED(Products[Category]),[Delivered merchandise value],,DESC,DENSE))
+		formatString: #,##0
+		lineageTag: 8a579370-9dcf-5108-9771-31bf5ebb600c
+
+	measure 'Category in Top N' = IF(NOT ISBLANK([Category rank]) && [Category rank]<=SELECTEDVALUE('Top N'[Count],10),1)
+		formatString: #,##0
+		lineageTag: 147d7c86-dd14-5784-9d6c-5ea12b3550e9
+
+	measure 'Category Pareto share' = VAR CurrentValue = [Delivered merchandise value] VAR Population = ADDCOLUMNS(ALLSELECTED(Products[Category]), "@Value", [Delivered merchandise value]) RETURN IF(ISINSCOPE(Products[Category]) && NOT ISBLANK(CurrentValue), DIVIDE(SUMX(FILTER(Population, [@Value]>=CurrentValue),[@Value]), SUMX(Population,[@Value])))
+		formatString: 0.0%
+		lineageTag: 7b9a2a16-b75b-5903-a417-dadb61b72930
+
+	/// Distinct product IDs on delivered orders.
+	measure 'Products sold' = CALCULATE(DISTINCTCOUNT(Items[Product ID]), KEEPFILTERS(Orders[Order status]="delivered"))
+		formatString: #,##0
+		lineageTag: 263a887c-29b8-436e-a91b-3986d37eccf3
+
+	/// Delivered merchandise as a share of the selected category and product population.
+	measure 'Sales share' = DIVIDE([Delivered merchandise value], CALCULATE([Delivered merchandise value], ALLSELECTED(Products)))
+		formatString: 0.00%
+		lineageTag: 588726e3-4705-4eff-8f8b-2effce1b101d
+
+	/// Share of delivered merchandise from the selected number of leading categories.
+	measure 'Top N share' =
+			VAR Leaders = TOPN(SELECTEDVALUE('Top N'[Count],10), VALUES(Products[Category]), [Delivered merchandise value], DESC)
+			RETURN DIVIDE(CALCULATE([Delivered merchandise value], Leaders), [Delivered merchandise value])
+		formatString: 0.0%
+		lineageTag: 88ab6031-3dea-493b-8fd5-2f1fceac2b13
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: dbdb86b1-c2f3-5068-8f5e-cc420adcb157
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column Category
+		dataType: string
+		lineageTag: 73859d14-466c-50ff-8a99-5e3e2395bbe8
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Weight (g)'
+		dataType: double
+		lineageTag: ccd7beed-87de-5339-9c2a-abba2ad2c228
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = let
+				    Raw = ReadMySQL("products"),
+				    Translated = Table.ExpandTableColumn(Table.NestedJoin(Raw, {"product_category_name"}, ReadMySQL("category_translation"), {"product_category_name"}, "Matches", JoinKind.LeftOuter), "Matches", {"product_category_name_english"}, {"product_category_name_english"}),
+				    Clean = Table.AddColumn(Translated,"category", each if [product_category_name]=null or [product_category_name]="" then "Uncategorized" else Text.Proper(Text.Replace([product_category_name_english] ?? [product_category_name],"_"," "),"en-US"))
+				in
+				    Clean,
+				    Selected = Table.SelectColumns(Source, {"product_id", "category", "product_weight_g"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"product_id", type text}, {"category", type text}, {"product_weight_g", type number}}, "en-US")
+				in
+				    Typed
+

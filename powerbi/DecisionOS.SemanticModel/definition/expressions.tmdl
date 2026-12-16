@@ -1,0 +1,19 @@
+expression MySQLServer = "localhost:3306" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 87d58dfb-76c8-4887-aeb3-74d514d7b44b
+
+	annotation PBI_ResultType = Text
+
+expression MySQLDatabase = "decisionos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b0a6ca71-09fb-4219-9762-2ce5ce804ec3
+
+	annotation PBI_ResultType = Text
+
+expression ReadMySQL =
+		(tableName as text) as table =>
+		let
+		    Source = MySQL.Database(MySQLServer, MySQLDatabase, [ReturnSingleDatabase=true, CreateNavigationProperties=false]),
+		    Rows = Source{[Schema=MySQLDatabase, Item=tableName]}[Data]
+		in
+		    Rows
+	lineageTag: 0eff2546-882b-4c82-8cb2-e453ac164247
+

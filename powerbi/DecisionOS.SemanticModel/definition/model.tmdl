@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["MySQLServer", "MySQLDatabase", "ReadMySQL", "Orders", "Items", "Payments", "Reviews", "Products", "Sellers", "Destinations", "Calendar", "Price change", "Volume change", "Top N"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Orders
+ref table Items
+ref table Payments
+ref table Reviews
+ref table Products
+ref table Sellers
+ref table Destinations
+ref table Calendar
+ref table 'Price change'
+ref table 'Volume change'
+ref table 'Top N'
+ref table DateTableTemplate_5f02ff79-32eb-4e53-837a-f40656a8fc59
+ref table LocalDateTable_ab93ef25-b494-4f12-9aa1-cac240ea13d4
+ref table LocalDateTable_08505825-9fe5-424d-a9f0-f640826ba51b
+ref table 'Scenario steps'
+

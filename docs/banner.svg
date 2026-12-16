@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="1200" height="226" role="img" aria-label="DecisionOS | Marketplace analytics">
+<rect width="1200" height="226" fill="#FAF8F2"/>
+<path fill="#134B49" d="M825 0H1200V226H720Z"/>
+<path fill="#AD431D" d="M0 0H12V226H0Z"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="60" y="51" font-size="17" font-weight="bold" letter-spacing="4" fill="#AD431D">MARKETPLACE ANALYTICS  /  BRAZIL</text>
+<text x="55" y="139" font-size="86" font-weight="bold" fill="#134B49">Decision<tspan fill="#AD431D">OS</tspan></text>
+<text x="61" y="190" font-size="25" fill="#243338">Commercial performance · Delivery · Customer experience</text>
+</g>
+<g fill="none" stroke-width="18">
+<circle cx="965" cy="113" r="76" stroke="#FAF8F2"/>
+<circle cx="1046" cy="113" r="76" stroke="#EC915C"/>
+<path d="M965 37a76 76 0 0 1 76 76" stroke="#FAF8F2"/></g></svg>

@@ -1,0 +1,43 @@
+EVALUATE
+VAR IKeys = DISTINCT(Items[Order ID])
+VAR PKeys = DISTINCT(Payments[Order ID])
+VAR BothKeys = INTERSECT(IKeys,PKeys)
+VAR OnlyI = EXCEPT(IKeys,PKeys)
+VAR OnlyP = EXCEPT(PKeys,IKeys)
+VAR ByOrder = ADDCOLUMNS(DISTINCT(Reviews[Order ID]),"Score",CALCULATE(AVERAGE(Reviews[Rating])))
+RETURN ROW(
+"calendar_late",[Late orders],
+"delivered",[Delivered orders],
+"delivered_buyers",CALCULATE([Buyers],Orders[Order status]="delivered"),
+"delivered_freight",CALCULATE([Freight charged],Orders[Order status]="delivered"),
+"delivered_item_orders",[Delivered item orders],
+"delivered_merchandise",[Delivered merchandise value],
+"delivered_repeat",CALCULATE([Repeat buyers],Orders[Order status]="delivered"),
+"eligible",[Eligible deliveries],
+"freight",[Freight charged],
+"item_only_orders",COUNTROWS(OnlyI),
+"item_orders",[Item orders],
+"items_only",CALCULATE([Merchandise value]+[Freight charged],OnlyI),
+"low_orders",COUNTROWS(FILTER(ByOrder,[Score]<=2)),
+"low_responses",CALCULATE([Review responses],Reviews[Rating]<=2),
+"matched_gap",CALCULATE([Payment reconciliation gap],TREATAS(BothKeys,Orders[Order ID])),
+"matched_orders",COUNTROWS(BothKeys),
+"merchandise",[Merchandise value],
+"order_items_rows",COUNTROWS(Items),
+"order_payments_rows",COUNTROWS(Payments),
+"order_rating_mean",ROUND(AVERAGEX(ByOrder,[Score]),8),
+"order_reviews_rows",[Review responses],
+"orders_rows",[Placed orders],
+"orphan_items",COALESCE(COUNTROWS(FILTER(Items,ISBLANK(RELATED(Orders[Order ID])) || ISBLANK(RELATED(Products[Product ID])) || ISBLANK(RELATED(Sellers[Seller ID])))),0),
+"orphan_payment_orders",COALESCE(COUNTROWS(EXCEPT(PKeys,DISTINCT(Orders[Order ID]))),0),
+"orphan_review_orders",COALESCE(COUNTROWS(EXCEPT(DISTINCT(Reviews[Order ID]),DISTINCT(Orders[Order ID]))),0),
+"payment_only_orders",COUNTROWS(OnlyP),
+"payments",[Recorded payments],
+"payments_only",CALCULATE([Recorded payments],OnlyP),
+"placed_buyers",[Buyers],
+"placed_repeat",[Repeat buyers],
+"products_rows",COUNTROWS(Products),
+"rating_sum",SUM(Reviews[Rating]),
+"reviewed_orders",[Reviewed orders],
+"sellers_rows",COUNTROWS(Sellers)
+)

@@ -1,0 +1,83 @@
+metric,python,mysql,power_bi,tolerance,agreement,evidence
+calendar_late,6534,6534,6534,0,Three-way,Phases 1 and 3
+category_translation_rows,71,71,N/A,0,SQL + Python,Phases 1 and 3
+customers_rows,99441,99441,N/A,0,SQL + Python,Phases 1 and 3
+delivered,96478,96478,96478,0,Three-way,Phases 1 and 3
+delivered_buyers,93358,93358,93358,0,Three-way,Phases 1 and 3
+delivered_freight,2198275.64,2198275.64,2198275.64,1E-8,Three-way,Phases 1 and 3
+delivered_item_orders,96478,96478,96478,0,Three-way,Phases 1 and 3
+delivered_merchandise,13221498.11,13221498.11,13221498.11,1E-8,Three-way,Phases 1 and 3
+delivered_repeat,2801,2801,2801,0,Three-way,Phases 1 and 3
+eligible,96470,96470,96470,0,Three-way,Phases 1 and 3
+freight,2251909.54,2251909.54,2251909.54,1E-8,Three-way,Phases 1 and 3
+geolocation_rows,1000163,1000163,N/A,0,SQL + Python,Phases 1 and 3
+item_only_orders,1,1,1,0,Three-way,Phases 1 and 3
+item_orders,98666,98666,98666,0,Three-way,Phases 1 and 3
+items_only,143.46,143.46,143.46,1E-8,Three-way,Phases 1 and 3
+low_orders,14449,14449,14449,0,Three-way,Phases 1 and 3
+low_responses,14575,14575,14575,0,Three-way,Phases 1 and 3
+matched_gap,2870.39,2870.39,2870.39,1E-8,Three-way,Phases 1 and 3
+matched_orders,98665,98665,98665,0,Three-way,Phases 1 and 3
+merchandise,13591643.7,13591643.7,13591643.7,1E-8,Three-way,Phases 1 and 3
+missing_translation,13,13,N/A,0,SQL + Python,Phases 1 and 3
+order_items_rows,112650,112650,112650,0,Three-way,Phases 1 and 3
+order_payments_rows,103886,103886,103886,0,Three-way,Phases 1 and 3
+order_rating_mean,4.08679342,4.08679342,4.08679342,1E-8,Three-way,Phases 1 and 3
+order_reviews_rows,99224,99224,99224,0,Three-way,Phases 1 and 3
+orders_rows,99441,99441,99441,0,Three-way,Phases 1 and 3
+orphan_items,0,0,0,0,Three-way,Phases 1 and 3
+orphan_payment_orders,0,0,0,0,Three-way,Phases 1 and 3
+orphan_review_orders,0,0,0,0,Three-way,Phases 1 and 3
+payment_only_orders,775,775,775,0,Three-way,Phases 1 and 3
+payments,16008872.12,16008872.12,16008872.12,1E-8,Three-way,Phases 1 and 3
+payments_only,162591.95,162591.95,162591.95,1E-8,Three-way,Phases 1 and 3
+placed_buyers,96096,96096,96096,0,Three-way,Phases 1 and 3
+placed_repeat,2997,2997,2997,0,Three-way,Phases 1 and 3
+products_rows,32951,32951,32951,0,Three-way,Phases 1 and 3
+rating_sum,405471,405471,405471,0,Three-way,Phases 1 and 3
+reviewed_orders,98673,98673,98673,0,Three-way,Phases 1 and 3
+sellers_rows,3095,3095,3095,0,Three-way,Phases 1 and 3
+timestamp_late,7826,7826,N/A,0,SQL + Python,Phases 1 and 3
+basket_aov,159.8268387611683492609714132,159.82683876116834926,159.8268,0.00005001,Three-way (currency precision),Phase 4
+calendar_late_low,3979,3979,3979,0,Three-way,Phase 4
+calendar_late_mean,2.2718225983388183,2.27182259833881836703,2.2718225983388183,1E-8,Three-way,Phase 4
+calendar_late_n,6381,6381,6381,0,Three-way,Phase 4
+calendar_net,-37780.6,-37780.6,-37780.6,1E-8,Three-way,Phase 4
+calendar_ontime_low,8257,8257,8257,0,Three-way,Phase 4
+calendar_ontime_mean,4.290589164793966,4.29058916479396561684,4.290589164793966,1E-8,Three-way,Phase 4
+calendar_ontime_n,89443,89443,89443,0,Three-way,Phase 4
+category_freight,98156.14,98156.14,98156.14,1E-8,Three-way,Phase 4
+category_orders,5495,5495,5495,0,Three-way,Phase 4
+category_price,1166176.98,1166176.98,1166176.98,1E-8,Three-way,Phase 4
+category_rank,2,2,2,0,Three-way,Phase 4
+commercial,13816465.52495,13816465.52495,13816465.525,0.00005001,Three-way (currency precision),Phase 4
+delivered_repeat_rate,0.03000278497825574669551618501,0.03000278497825574669551618501,0.03000278497825575,1E-8,Three-way,Phase 4
+duration_mean,12.558217098051976,12.55821709805197547501,12.55821709805197,1E-8,Three-way,Phase 4
+duration_median,10.217476851851853,10.21747685185185185185,10.217476851851853,1E-8,Three-way,Phase 4
+duration_n,96470,96470,96470,0,Three-way,Phase 4
+freight_share,0.1425621202775429827561510103,0.14256212027754298276,0.14256212027754298,1E-8,Three-way,Phase 4
+freight_share_all,0.1421341226862314630628905565,0.1421341226862314630628905565,0.14213412268623146,1E-8,Three-way,Phase 4
+freight_to_price,0.1662652463216212644453496049,0.16626524632162126445,0.16626524632162126,1E-8,Three-way,Phase 4
+merch_aov,137.0415857501191981591658202,137.041585750119198159,137.0416,0.00005001,Three-way (currency precision),Phase 4
+month_freight,50142.72,50142.72,50142.72,1E-8,Three-way,Phase 4
+month_orders,2303,2303,2303,0,Three-way,Phase 4
+month_price,340669.68,340669.68,340669.68,1E-8,Three-way,Phase 4
+overall_gap,165318.88,165318.88,165318.88,1E-8,Three-way,Phase 4
+placed_repeat_rate,0.03118756243756243756243756244,0.03118756243756243756243756244,0.031187562437562436,1E-8,Three-way,Phase 4
+response_low_rate,0.146889865355156010642586471,0.146889865355156010642586471,0.14688986535515602,1E-8,Three-way,Phase 4
+response_mean,4.086420624042570345884060308,4.086420624042570345884060308,4.08642062404257,1E-8,Three-way,Phase 4
+seller_freight,12856.58,12856.58,12856.58,1E-8,Three-way,Phase 4
+seller_orders,348,348,348,0,Three-way,Phase 4
+seller_price,217940.44,217940.44,217940.44,1E-8,Three-way,Phase 4
+seller_rank,2,2,2,0,Three-way,Phase 4
+state_freight,702069.99,702069.99,702069.99,1E-8,Three-way,Phase 4
+state_orders,40501,40501,40501,0,Three-way,Phase 4
+state_price,5067633.16,5067633.16,5067633.16,1E-8,Three-way,Phase 4
+timestamp_late_low,4136,4136,N/A,0,SQL + Python,Phase 4
+timestamp_late_mean,2.566505678109907,2.5665056781099073228,N/A,1E-8,SQL + Python,Phase 4
+timestamp_late_n,7661,7661,N/A,0,SQL + Python,Phase 4
+timestamp_net,-35713.4,-35713.4,N/A,1E-8,SQL + Python,Phase 4
+timestamp_ontime_low,8100,8100,N/A,0,SQL + Python,Phase 4
+timestamp_ontime_mean,4.294292012144172,4.29429201214417234743,N/A,1E-8,SQL + Python,Phase 4
+timestamp_ontime_n,88163,88163,N/A,0,SQL + Python,Phase 4
+whole_hour_mean,12.537385543001278,12.53738554300127846304,N/A,1E-8,SQL + Python,Phase 4

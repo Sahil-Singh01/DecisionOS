@@ -1,0 +1,63 @@
+table Reviews
+	lineageTag: 5f6d0cba-33ae-5efc-973d-fd44dbe782e3
+
+	measure 'Review responses' = COUNTROWS(Reviews)
+		formatString: #,##0
+		lineageTag: 37d47453-e45b-599d-9e75-50cc87c1215c
+
+	measure 'Reviewed orders' = DISTINCTCOUNT(Reviews[Order ID])
+		formatString: #,##0
+		lineageTag: b62b615d-ac0b-5fcd-abe9-19f8bb2b945c
+
+	measure 'Average rating' = AVERAGE(Reviews[Rating])
+		formatString: 0.00
+		lineageTag: 36712589-b942-538c-892a-1703325152ab
+
+	measure 'Review coverage' = DIVIDE([Reviewed orders],[Placed orders])
+		formatString: 0.0%
+		lineageTag: ad4554e0-809c-5220-be42-0953e06027b7
+
+	measure 'Low rating share' = DIVIDE(CALCULATE([Review responses],KEEPFILTERS(Reviews[Rating]<=2)),[Review responses])
+		formatString: 0.0%
+		lineageTag: 954fd848-8d9d-54b7-9227-0608013444fb
+
+	measure 'Category rating' = CALCULATE([Average rating], KEEPFILTERS(TREATAS(VALUES(Items[Order ID]), Reviews[Order ID])))
+		formatString: 0.00
+		lineageTag: bef799f9-d37b-412e-b27c-0bd41882b474
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 8692f727-13f6-5369-9c9d-7a6a94547385
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Review ID'
+		dataType: string
+		isHidden
+		lineageTag: 27d4c230-89c3-55b4-82c1-b987c1f95077
+		summarizeBy: none
+		sourceColumn: review_id
+
+	column Rating
+		dataType: int64
+		lineageTag: 480cabda-b9c2-5c8a-83fc-cb66b7f986a4
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column 'Written response'
+		dataType: string
+		lineageTag: 0e781e0b-c98b-5d51-9b80-8abd57f621d0
+		summarizeBy: none
+		sourceColumn: written
+
+	partition Reviews = m
+		mode: import
+		source =
+				let
+				    Source = Table.AddColumn(ReadMySQL("order_reviews"),"written", each if Text.Trim([review_comment_message] ?? "")="" then "No" else "Yes"),
+				    Selected = Table.SelectColumns(Source, {"order_id", "review_id", "review_score", "written"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"review_id", type text}, {"review_score", Int64.Type}, {"written", type text}}, "en-US")
+				in
+				    Typed
+

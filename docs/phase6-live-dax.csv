@@ -1,0 +1,42 @@
+Check,Expected,Actual,Pass
+Average handoff days,3.234902649,3.2349026489993618,True
+Average rating,4.086420624,4.08642062404257,True
+Average transit days,9.333301672,9.33330167197765,True
+Buyers,96096,96096,True
+Category in Top N second largest,1,1,True
+Category Pareto share second largest,0.18147026,0.181470260029406,True
+Category rank second largest,2,2,True
+Cohort retention March 2017 month 1,0.0049317147,0.004931714719271623,True
+Cohort size March 2017 month 1,2636,2636,True
+Delivered average order value,137.0416,137.0416,True
+Delivered item orders,96478,96478,True
+Delivered merchandise value,13221498.11,13221498.11,True
+Delivered orders,96478,96478,True
+Delivered value MoM April 2017,-0.0515847141,-0.05158471414927971,True
+Destination grain,14994,14994,True
+Destinations with coordinates,14836,14836,True
+Eligible deliveries,96470,96470,True
+Freight charged,2251909.54,2251909.54,True
+Freight share,0.1421341227,0.14213412268623146,True
+Item orders,98666,98666,True
+Items sold,112650,112650,True
+Low rating share,0.1468898654,0.14688986535515602,True
+Median delivery days,10.2174768519,10.217476851851853,True
+Merchandise value,13591643.7,13591643.7,True
+On-time deliveries,89936,89936,True
+On-time delivery rate,0.9322690992,0.9322690992018244,True
+Orders by delivery date,96478,96478,True
+Payment reconciliation gap,165318.88,165318.88,True
+Placed orders,99441,99441,True
+"Price +10%, volume -5%",13816465.525,13816465.525,True
+Recorded payments,16008872.12,16008872.12,True
+Repeat buyer rate,0.0311875624,0.031187562437562436,True
+Repeat buyers,2997,2997,True
+Review coverage,0.9922768275,0.9922768274655324,True
+Review responses,99224,99224,True
+Reviewed orders,98673,98673,True
+Scenario impact,0,0,True
+Scenario merchandise value,13221498.11,13221498.11,True
+Seller in Top N second largest,1,1,True
+Seller on-time rate,0.9655172414,0.9655172413793104,True
+Seller rank second largest,2,2,True

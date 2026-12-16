@@ -1,0 +1,43 @@
+{
+  "name": "DecisionOS.json",
+  "dataColors": [
+    "#276E70",
+    "#B44314",
+    "#6C9892",
+    "#DF9456",
+    "#536679",
+    "#9B6572",
+    "#9A915E",
+    "#47718A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#242E35",
+  "tableAccent": "#276E70",
+  "good": "#276E70",
+  "neutral": "#D99652",
+  "bad": "#B44314",
+  "maximum": "#74B7AC",
+  "minimum": "#EFF8F6",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#242E35",
+      "fontSize": 14
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#53616B",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#242E35",
+      "fontSize": 24
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#242E35",
+      "fontSize": 11
+    }
+  }
+}

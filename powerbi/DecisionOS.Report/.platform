@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "DecisionOS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7249910a-9839-45f3-ab76-f01c5dc86f65"
+  }
+}

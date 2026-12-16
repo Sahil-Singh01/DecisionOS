@@ -1,0 +1,57 @@
+table Sellers
+	lineageTag: b523ca89-4954-5054-aca9-209dedb87f64
+
+	measure 'Seller rank' = IF(ISINSCOPE(Sellers[Seller ID]) && NOT ISBLANK([Delivered merchandise value]),RANKX(ALLSELECTED(Sellers[Seller ID]),[Delivered merchandise value],,DESC,DENSE))
+		formatString: #,##0
+		lineageTag: 561f1e2c-bc66-5e7c-b0ca-470aef234a75
+
+	measure 'Seller in Top N' = IF(NOT ISBLANK([Seller rank]) && [Seller rank]<=SELECTEDVALUE('Top N'[Count],10),1)
+		formatString: #,##0
+		lineageTag: 2815e743-813d-58b6-aa23-404290895b53
+
+	measure 'Seller on-time rate' = VAR SellerOrders = VALUES(Items[Order ID]) RETURN CALCULATE([On-time delivery rate],TREATAS(SellerOrders,Orders[Order ID]))
+		formatString: 0.0%
+		lineageTag: 13eb3328-5280-5f7a-8f14-d27c43b1b254
+
+	/// Share of delivered merchandise within the selected seller population.
+	measure 'Seller contribution' = DIVIDE([Delivered merchandise value], CALCULATE([Delivered merchandise value], ALLSELECTED(Sellers[Seller ID])))
+		formatString: 0.00%
+		lineageTag: b9a08cde-d47f-4071-9ce7-e28ca5d566cf
+
+	/// Ties at the cutoff are included, matching the dense rank filter.
+	measure 'Top seller share' =
+			VAR SellerValues = ADDCOLUMNS(VALUES(Sellers[Seller ID]), "@Sales", [Delivered merchandise value])
+			VAR Amounts = DISTINCT(SELECTCOLUMNS(SellerValues, "@Amount", [@Sales]))
+			VAR Cutoff = MINX(TOPN(SELECTEDVALUE('Top N'[Count],10), Amounts, [@Amount], DESC), [@Amount])
+			RETURN DIVIDE(SUMX(FILTER(SellerValues, [@Sales] >= Cutoff), [@Sales]), [Delivered merchandise value])
+		formatString: 0.0%
+		lineageTag: 9606d893-0fb0-471c-8e10-f8db5d11126c
+
+	column 'Seller ID'
+		dataType: string
+		lineageTag: 335a0a90-8c8c-523f-a52c-cc333093d964
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column 'Seller state'
+		dataType: string
+		lineageTag: 90b00f24-7133-578a-bf00-ca6e89e30a6b
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column 'Seller city'
+		dataType: string
+		lineageTag: 18afb11c-1fc1-57fb-b20d-45c2516b61fe
+		summarizeBy: none
+		sourceColumn: seller_city
+
+	partition Sellers = m
+		mode: import
+		source =
+				let
+				    Source = Table.TransformColumns(ReadMySQL("sellers"),{{"seller_city",each Text.Proper(Text.Trim(_),"pt-BR")}}),
+				    Selected = Table.SelectColumns(Source, {"seller_id", "seller_state", "seller_city"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"seller_id", type text}, {"seller_state", type text}, {"seller_city", type text}}, "en-US")
+				in
+				    Typed
+

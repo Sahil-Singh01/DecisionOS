@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "21618219a452afc87208",
+  "displayName": "Exact - Placed orders",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "1dfbfde3a2582513dcfa",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

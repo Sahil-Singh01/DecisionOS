@@ -1,0 +1,233 @@
+table Orders
+	lineageTag: c2136c14-a261-4a13-bee7-de46c5726bc4
+
+	measure 'Placed orders' = COUNTROWS(Orders)
+		formatString: #,##0
+		lineageTag: 4d15a4f5-cd05-5a9b-b5c0-26e33b90eb4d
+
+	measure Buyers = DISTINCTCOUNT(Orders[Buyer ID])
+		formatString: #,##0
+		lineageTag: 4f37f7c1-04c0-5ba0-bcf5-e684a0ef5afd
+
+	measure 'Repeat buyers' = COUNTROWS(FILTER(VALUES(Orders[Buyer ID]),CALCULATE([Placed orders])>1))
+		formatString: #,##0
+		lineageTag: eed5e0c4-205e-5e7e-8cba-29065c9f9b9b
+
+	measure 'Delivered orders' = CALCULATE([Placed orders],KEEPFILTERS(Orders[Order status]="delivered"))
+		formatString: #,##0
+		lineageTag: b1dea4b7-229a-54af-9495-e71f7796a748
+
+	measure 'Eligible deliveries' = CALCULATE([Placed orders],KEEPFILTERS(Orders[Delivery timing] IN {"Late","On time"}))
+		formatString: #,##0
+		lineageTag: ef3b4bb3-dd54-5af0-8465-3b6471241726
+
+	measure 'On-time deliveries' = CALCULATE([Placed orders],KEEPFILTERS(Orders[Delivery timing]="On time"))
+		formatString: #,##0
+		lineageTag: 99e04522-eb9a-55a3-8fee-cf9108d4f276
+
+	measure 'Cohort size' = CALCULATE([Buyers],REMOVEFILTERS('Calendar'),REMOVEFILTERS(Orders[Months since first purchase]),Orders[Months since first purchase]=0)
+		formatString: #,##0
+		lineageTag: bba306c5-c629-565e-850f-b3527e0af03c
+
+	measure 'On-time delivery rate' = DIVIDE([On-time deliveries],[Eligible deliveries])
+		formatString: 0.0%
+		lineageTag: 9bd7e3d4-33eb-59e7-be5d-4cd81ac8881e
+
+	measure 'Repeat buyer rate' = DIVIDE([Repeat buyers],[Buyers])
+		formatString: 0.0%
+		lineageTag: 371a6679-b88f-5f89-b55b-803551453b51
+
+	measure 'Cohort retention' = IF(HASONEVALUE(Orders[Cohort month]) && HASONEVALUE(Orders[Months since first purchase]),DIVIDE([Buyers],[Cohort size]))
+		formatString: 0.0%
+		lineageTag: 2f676123-e4aa-563b-9bb3-812a4d4c79a8
+
+	measure 'Freight share' = DIVIDE([Freight charged],[Merchandise value]+[Freight charged])
+		formatString: 0.0%
+		lineageTag: df30ca63-f2a1-53a3-9fd0-f03b19708b1b
+
+	measure 'Delivered value MoM' = VAR Prior = CALCULATE([Delivered merchandise value],DATEADD('Calendar'[Date],-1,MONTH)) RETURN IF(HASONEVALUE('Calendar'[Year month]) && MAX('Calendar'[Date]) <= CALCULATE(MAX(Orders[Purchase date]),REMOVEFILTERS()) && MIN('Calendar'[Date]) >= EOMONTH(CALCULATE(MIN(Orders[Purchase date]),REMOVEFILTERS()),1)+1,DIVIDE([Delivered merchandise value]-Prior,Prior))
+		formatString: 0.0%
+		lineageTag: b2b36815-1afd-5ef0-bf89-8e9dfe21d3f4
+
+	measure 'Median delivery days' = MEDIAN(Orders[Delivery days])
+		formatString: 0.00
+		lineageTag: ed4b20df-ebd1-58a6-b3c3-631b8e6a3afd
+
+	measure 'Average handoff days' = AVERAGE(Orders[Handoff days])
+		formatString: 0.00
+		lineageTag: 88d748b6-e5de-57e6-9ed0-803efc0cea34
+
+	measure 'Average transit days' = AVERAGE(Orders[Carrier transit days])
+		formatString: 0.00
+		lineageTag: 001b65c9-3b3d-5a2f-955a-e47df6f3b582
+
+	measure 'Orders by delivery date' = CALCULATE([Delivered orders],USERELATIONSHIP('Calendar'[Date],Orders[Delivery date]))
+		formatString: #,##0
+		lineageTag: 2fb701e2-29b6-5ebe-b5e7-54b8585c79ad
+
+	/// Buyers whose first observed purchase falls in the selected period.
+	measure 'New buyers' =
+			VAR PeriodStart = MIN('Calendar'[Date])
+			VAR EarlierBuyers = CALCULATETABLE(VALUES(Orders[Buyer ID]), REMOVEFILTERS(Orders), 'Calendar'[Date] < PeriodStart)
+			RETURN COUNTROWS(EXCEPT(VALUES(Orders[Buyer ID]), EarlierBuyers))
+		formatString: #,##0
+		lineageTag: e4fa365b-3ef3-447b-9a3f-9d78feda7d43
+
+	measure 'Late orders' = CALCULATE([Placed orders], KEEPFILTERS(Orders[Delivery timing]="Late"))
+		formatString: #,##0
+		lineageTag: 2634879e-588a-46a6-ace7-5544398a1075
+
+	measure 'Average delivery days' = AVERAGE(Orders[Delivery days])
+		formatString: 0.00
+		lineageTag: 904a97c4-4fd1-4301-bff1-82f9acb6cef7
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: c85a115b-4724-4d64-bdb7-94f7fa0fb402
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column 'Order status'
+		dataType: string
+		lineageTag: a53ec90a-8f40-4644-b3e1-89178115d81e
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column 'Buyer ID'
+		dataType: string
+		isHidden
+		lineageTag: d6463d41-7218-5684-add9-e9088dc0b563
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column 'Customer state'
+		dataType: string
+		lineageTag: 535bfcff-6a64-558c-9e7b-a1ac2070d6ab
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column 'Destination ZIP'
+		dataType: string
+		lineageTag: e13f2338-1faa-59c4-abcf-75fb49037a8f
+		summarizeBy: none
+		sourceColumn: zip_key
+
+	column 'Purchase date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 313d02d6-4c39-5a32-bb5e-a27d699210a8
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Cohort month'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 08f577fa-5790-5c38-bda6-d661faac769b
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		variation Variation
+			isDefault
+			relationship: 9d10ecad-d335-4568-be23-ec40c918d7a7
+			defaultHierarchy: LocalDateTable_ab93ef25-b494-4f12-9aa1-cac240ea13d4.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Months since first purchase'
+		dataType: int64
+		lineageTag: 1654fc02-2b86-5bf5-81cb-4c38861646ba
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: a471d80c-c48c-54c0-a7bd-6e17f487cb9d
+		summarizeBy: none
+		sourceColumn: delivery_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Promised date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: c58d58bd-968f-56ba-a63e-87fc41f40400
+		summarizeBy: none
+		sourceColumn: promise
+
+		variation Variation
+			isDefault
+			relationship: ee2c4542-097e-448c-8387-ded532ccf118
+			defaultHierarchy: LocalDateTable_08505825-9fe5-424d-a9f0-f640826ba51b.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Delivery timing'
+		dataType: string
+		lineageTag: 08ec2693-451a-5d39-8d98-d1172c8172e9
+		summarizeBy: none
+		sourceColumn: timing
+
+	column 'Delivery days'
+		dataType: double
+		lineageTag: e12480bb-f146-5f3b-a5d7-7abf747bff5b
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Carrier transit days'
+		dataType: double
+		lineageTag: c38d84b9-13fc-5584-a066-2a3a420ddc4c
+		summarizeBy: sum
+		sourceColumn: transit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Handoff days'
+		dataType: double
+		lineageTag: cdb4c86d-6193-53f4-9ebe-c9c771dbb452
+		summarizeBy: sum
+		sourceColumn: handoff
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery interval' =
+			VAR DaysElapsed = Orders[Delivery days]
+			RETURN SWITCH(TRUE(), ISBLANK(DaysElapsed), BLANK(), DaysElapsed < 5, "00–04", DaysElapsed < 10, "05–09", DaysElapsed < 15, "10–14", DaysElapsed < 20, "15–19", DaysElapsed < 30, "20–29", "30+")
+		dataType: string
+		lineageTag: 9a9ab2a4-bb1c-449a-8928-6c48b6a6f57a
+		summarizeBy: none
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = let
+				    Raw = ReadMySQL("orders"),
+				    Customers = Table.SelectColumns(ReadMySQL("customers"), {"customer_id","customer_unique_id","customer_state","customer_zip_code_prefix"}),
+				    WithBuyer = Table.ExpandTableColumn(Table.NestedJoin(Raw, {"customer_id"}, Customers, {"customer_id"}, "Matches", JoinKind.LeftOuter), "Matches", {"customer_unique_id","customer_state","customer_zip_code_prefix"}, {"customer_unique_id","customer_state","customer_zip_code_prefix"}),
+				    WithZip = Table.AddColumn(WithBuyer,"zip_key", each [customer_state] & "-" & Text.PadStart([customer_zip_code_prefix],5,"0")),
+				    Typed = Table.TransformColumns(WithZip, List.Transform({"order_purchase_timestamp","order_delivered_carrier_date","order_delivered_customer_date","order_estimated_delivery_date"}, (c) => {c, each DateTime.From(_), type nullable datetime})),
+				    Dated = Table.AddColumn(Typed,"purchase_date",each Date.From([order_purchase_timestamp]),type date),
+				    First = Table.Group(Dated, {"customer_unique_id"}, {{"cohort_month",each Date.StartOfMonth(List.Min([purchase_date])),type date}}),
+				    Cohorts = Table.ExpandTableColumn(Table.NestedJoin(Dated, {"customer_unique_id"}, First, {"customer_unique_id"}, "Matches", JoinKind.LeftOuter), "Matches", {"cohort_month"}, {"cohort_month"}),
+				    Aged = Table.AddColumn(Cohorts,"age",each 12*(Date.Year([purchase_date])-Date.Year([cohort_month])) + Date.Month([purchase_date])-Date.Month([cohort_month])),
+				    Delivered = Table.AddColumn(Aged,"delivery_date",each Date.From([order_delivered_customer_date])),
+				    Promised = Table.AddColumn(Delivered,"promise",each Date.From([order_estimated_delivery_date])),
+				    Timing = Table.AddColumn(Promised,"timing",each if [order_status]<>"delivered" or [delivery_date]=null or [promise]=null then null else if [delivery_date]<=[promise] then "On time" else "Late"),
+				    Stage0 = Table.AddColumn(Timing,"days",each if [order_status]="delivered" and [order_purchase_timestamp]<>null and [order_delivered_customer_date]<>null and [order_delivered_customer_date]>=[order_purchase_timestamp] then Duration.TotalDays([order_delivered_customer_date]-[order_purchase_timestamp]) else null),
+				    Stage1 = Table.AddColumn(Stage0,"handoff",each if [order_status]="delivered" and [order_purchase_timestamp]<>null and [order_delivered_carrier_date]<>null and [order_delivered_carrier_date]>=[order_purchase_timestamp] then Duration.TotalDays([order_delivered_carrier_date]-[order_purchase_timestamp]) else null),
+				    Stage2 = Table.AddColumn(Stage1,"transit",each if [order_status]="delivered" and [order_delivered_carrier_date]<>null and [order_delivered_customer_date]<>null and [order_delivered_customer_date]>=[order_delivered_carrier_date] then Duration.TotalDays([order_delivered_customer_date]-[order_delivered_carrier_date]) else null)
+				in
+				    Stage2,
+				    Selected = Table.SelectColumns(Source, {"order_id", "order_status", "customer_unique_id", "customer_state", "zip_key", "purchase_date", "cohort_month", "age", "delivery_date", "promise", "timing", "days", "transit", "handoff"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"order_status", type text}, {"customer_unique_id", type text}, {"customer_state", type text}, {"zip_key", type text}, {"purchase_date", type date}, {"cohort_month", type date}, {"age", Int64.Type}, {"delivery_date", type date}, {"promise", type date}, {"timing", type text}, {"days", type number}, {"transit", type number}, {"handoff", type number}}, "en-US")
+				in
+				    Typed
+

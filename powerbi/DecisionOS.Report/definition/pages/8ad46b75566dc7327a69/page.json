@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8ad46b75566dc7327a69",
+  "displayName": "Exact - Freight charged",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "22e3a5be82a173683902",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

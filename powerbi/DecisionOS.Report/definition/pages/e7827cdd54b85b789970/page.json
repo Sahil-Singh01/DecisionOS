@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e7827cdd54b85b789970",
+  "displayName": "Exact - Repeat buyers",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "602f8ace3b9ea094cb6c",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

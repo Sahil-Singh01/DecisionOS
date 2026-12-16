@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f893bbe39d95cff392bf",
+  "displayName": "Exact - Merchandise value",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "2fecca37f1cd2e152c39",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

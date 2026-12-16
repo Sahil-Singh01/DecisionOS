@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0d6df7fbc61466f703fd",
+  "displayName": "Exact - Scenario merchandise value",
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
+  "displayOption": "ActualSize",
+  "width": 330,
+  "height": 96,
+  "pageBinding": {
+    "name": "a41ff2c71d6cb0b15ede",
+    "type": "Tooltip",
+    "parameters": []
+  }
+}

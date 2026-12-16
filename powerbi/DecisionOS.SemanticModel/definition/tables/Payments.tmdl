@@ -1,0 +1,49 @@
+table Payments
+	lineageTag: 5c77efbd-c77c-5f3e-a763-008ff725e21b
+
+	measure 'Recorded payments' = SUM(Payments[Amount])
+		formatString: "R$" #,##0.00
+		lineageTag: cdda0ee4-8110-53bb-8f09-9c4b9bede3aa
+
+	column 'Order ID'
+		dataType: string
+		isHidden
+		lineageTag: 85b5b958-7e26-542e-88d1-4640352fbc6e
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column Sequence
+		dataType: int64
+		isHidden
+		lineageTag: 317c7c78-5773-5a96-a912-7e5938366795
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column 'Payment method'
+		dataType: string
+		lineageTag: f3e69cb8-fa93-5b03-92f3-6b40ae7cefe5
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column Instalments
+		dataType: int64
+		lineageTag: 08a53eb5-abab-5465-864f-d68738b190a3
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+	column Amount
+		dataType: decimal
+		lineageTag: f2da586e-a083-52d6-848e-e4b37f17e017
+		summarizeBy: none
+		sourceColumn: payment_value
+
+	partition Payments = m
+		mode: import
+		source =
+				let
+				    Source = ReadMySQL("order_payments"),
+				    Selected = Table.SelectColumns(Source, {"order_id", "payment_sequential", "payment_type", "payment_installments", "payment_value"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"order_id", type text}, {"payment_sequential", Int64.Type}, {"payment_type", type text}, {"payment_installments", Int64.Type}, {"payment_value", Currency.Type}}, "en-US")
+				in
+				    Typed
+

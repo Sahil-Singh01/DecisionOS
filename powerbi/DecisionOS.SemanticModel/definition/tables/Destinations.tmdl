@@ -1,0 +1,40 @@
+table Destinations
+	lineageTag: 455c3d43-2ab3-5339-bc5f-f112cc7bd2a7
+
+	column 'Destination ZIP'
+		dataType: string
+		lineageTag: 5ce6b424-638b-5c48-9c36-8263537d3411
+		summarizeBy: none
+		sourceColumn: zip_key
+
+	column Latitude
+		dataType: double
+		lineageTag: f8c4f990-e635-5292-aa9e-f0f397ba86b5
+		summarizeBy: none
+		sourceColumn: lat
+
+	column Longitude
+		dataType: double
+		lineageTag: c9ba55e7-288e-5607-972e-99688205552f
+		summarizeBy: none
+		sourceColumn: lng
+
+	partition Destinations = m
+		mode: import
+		source =
+				let
+				    Source = let
+				    Geo = ReadMySQL("geolocation"),
+				    Typed = Table.TransformColumnTypes(Geo,{{"geolocation_lat",type number},{"geolocation_lng",type number}},"en-US"),
+				    Valid = Table.SelectRows(Typed,each [geolocation_lat]>= -34 and [geolocation_lat]<=6 and [geolocation_lng]>= -74 and [geolocation_lng]<= -32),
+				    Keys = Table.AddColumn(Valid,"zip_key",each [geolocation_state] & "-" & Text.PadStart([geolocation_zip_code_prefix],5,"0")),
+				    Centers = Table.Group(Keys,{"zip_key"},{{"lat",each List.Median([geolocation_lat]),type number},{"lng",each List.Median([geolocation_lng]),type number}}),
+				    Customers = ReadMySQL("customers"),
+				    Dest = Table.Distinct(Table.SelectColumns(Table.AddColumn(Customers,"zip_key",each [customer_state] & "-" & Text.PadStart([customer_zip_code_prefix],5,"0")),{"zip_key"}))
+				in
+				    Table.ExpandTableColumn(Table.NestedJoin(Dest, {"zip_key"}, Centers, {"zip_key"}, "Matches", JoinKind.LeftOuter), "Matches", {"lat","lng"}, {"lat","lng"}),
+				    Selected = Table.SelectColumns(Source, {"zip_key", "lat", "lng"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"zip_key", type text}, {"lat", type number}, {"lng", type number}}, "en-US")
+				in
+				    Typed
+

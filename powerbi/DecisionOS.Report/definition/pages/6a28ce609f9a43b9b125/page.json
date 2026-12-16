@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6a28ce609f9a43b9b125",
+  "displayName": "Sales and Revenue Analytics",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 830,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F3F1EB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "244c3e2faf652b5e4ca2",
+      "target": "eda2f32b284ccb75427b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "244c3e2faf652b5e4ca2",
+      "target": "de493ee15a3aa8ec9a3d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "244c3e2faf652b5e4ca2",
+      "target": "77a105a32b39e2f9bece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "244c3e2faf652b5e4ca2",
+      "target": "42d0ca3a616ce3a63c61",
+      "type": "NoFilter"
+    }
+  ]
+}
