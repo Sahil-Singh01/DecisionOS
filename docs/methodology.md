@@ -52,6 +52,8 @@ Notebook 09 assumes a 20% reduction in late orders, BRL 8 per avoided late order
 
 ## Reproduce only the supplementary checks
 
+Use the [stored exports](setup.md#python-and-notebook-reproduction) for the public workflow. Fresh exports require access to the original local model and MySQL.
+
 1. Run [phase4.sql](../validation/phase4.sql) against decisionos using an authorized reader in MySQL batch mode. Save the metric and reading grid as UTF-8 tab-separated text with headers.
 2. Run [phase4.dax](../validation/phase4.dax) in the Desktop model without additional report filters. Save its one-row result as UTF-8 CSV with column headers.
 3. From a scratch copy of the repository root run `python validation/phase4.py path/to/sql.tsv path/to/dax.csv`. The script uses the two stored baseline comparisons and the local original CSVs. It writes only the Phase 4 matrix and sensitivity files.

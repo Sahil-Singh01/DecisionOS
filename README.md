@@ -71,7 +71,7 @@ flowchart LR
     G -->|Verified snapshot| H["Excel · two scenario models"]
 ```
 
-I used **Python** with pandas, NumPy, SciPy and Matplotlib for diagnostics, statistical testing and independent controls. **MySQL** holds the relational source. **Power Query** imports the nine tables into the editable **Power BI** model. The **Excel** workbook uses a fixed set of verified inputs and recalculates locally.
+I used **Python** with pandas, NumPy, SciPy and Matplotlib for diagnostics, statistical testing and independent controls. **MySQL** holds the relational source. **Power Query** imports the nine tables into the **Power BI** model. The **Excel** workbook uses a fixed set of verified inputs and recalculates locally.
 
 ### Why the order grain matters
 
@@ -99,11 +99,11 @@ For the review analysis, I averaged valid responses within each order and retain
 
 ## Dashboard tour
 
-Open the [editable Power BI project](powerbi/DecisionOS.pbip) in Desktop. Download the entire repository and [refresh from MySQL](docs/setup.md#mysql-and-the-editable-project) before exploring. Use Ctrl+click on sidebar buttons in edit mode. The eight visible pages share twelve hidden exact-value tooltips.
+Explore the eight pages through the screenshots below. The [50 DAX measures](powerbi/DAX-Measures.md) show how I calculated the metrics behind the visuals. The screenshots are static.
 
 ### 01 · Executive Overview
 
-Start with the order funnel. Placed orders and delivered merchandise use different populations, so I check status before investigating a monthly change. Select Watches Gifts and follow the change in the monthly trend.
+Start with the order funnel. Placed orders and delivered merchandise use different populations, so I check status before investigating a monthly change.
 
 [View Executive Overview at full size](screenshots/dashboard/Executive%20Overview.png)
 
@@ -119,7 +119,7 @@ Use the status breakdown to decide whether a difference belongs in the commercia
 <details>
 <summary>03 · Customer Intelligence</summary>
 
-Read across a cohort row to follow the same buyers over time. Compare cohorts down a single month-of-age column to hold follow-up constant. Compare buyer counts, repeat purchases and retention by acquisition cohort.
+Read across a cohort row to follow the same buyers over time. Compare cohorts down a single month-of-age column to hold follow-up constant.
 
 ![03 · Customer Intelligence](screenshots/dashboard/Customer%20Intelligence.png)
 
@@ -128,7 +128,7 @@ Read across a cohort row to follow the same buyers over time. Compare cohorts do
 <details>
 <summary>04 · Product and Category Performance</summary>
 
-A category can contribute substantial value through many small baskets. Compare value and distinct orders before selecting products for review. Drill through from a category and expand its product rows.
+A category can contribute substantial value through many small baskets. Compare value and distinct orders before selecting products for review.
 
 ![04 · Product and Category Performance](screenshots/dashboard/Product%20and%20Category%20Performance.png)
 
@@ -137,7 +137,7 @@ A category can contribute substantial value through many small baskets. Compare 
 <details>
 <summary>05 · Seller Performance</summary>
 
-Use seller volume alongside service levels to distinguish a high-impact delay problem from a volatile rate on a handful of orders. Change Top N to compare seller concentration and on-time performance.
+Use seller volume alongside service levels to distinguish a high-impact delay problem from a volatile rate on a handful of orders.
 
 ![05 · Seller Performance](screenshots/dashboard/Seller%20Performance.png)
 
@@ -164,7 +164,7 @@ Check how many orders received feedback before interpreting the rating distribut
 <details>
 <summary>08 · Business Scenario Simulator</summary>
 
-The waterfall separates the price effect from the effect of changing volume at the new price. Use it to discuss how much demand could fall before the price increase stops helping. Change price and volume, inspect the waterfall and reset both controls.
+The waterfall separates the price effect from the effect of changing volume at the new price. Use it to discuss how much demand could fall before the price increase stops helping.
 
 ![08 · Business Scenario Simulator](screenshots/dashboard/Business%20Scenario%20Simulator.png)
 
@@ -197,7 +197,7 @@ The first purchase in this dataset may miss earlier purchases. Recent cohorts ha
 
 1. Download or clone this repository. Open the [Excel simulator](excel/DecisionOS_Scenario_Simulator.xlsx) locally to test scenarios without a database.
 2. For the notebooks, download the [original Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), extract the nine CSVs into `data/raw/` and follow the [isolated Python setup](docs/setup.md). Run notebooks in order in a working copy to protect the [historical outputs](outputs/).
-3. For Power BI, follow the [MySQL and Desktop guide](docs/setup.md#mysql-and-the-editable-project). Use a read-only account for refresh. The editable project ships without imported customer data.
+3. Review the [DAX measures](powerbi/DAX-Measures.md) alongside the [MySQL source and relationship map](docs/mysql-mapping.md).
 
 > **Database safety** — [load_mysql.py](load_mysql.py) truncates all nine tables before loading. Never run it against a populated database. Truncation commits implicitly and a failed load can leave incomplete data.
 
@@ -207,7 +207,7 @@ The first purchase in this dataset may miss earlier purchases. Recent cohorts ha
 |---|---|
 | [notebooks](notebooks/) · [outputs](outputs/) | Python analyses, summary tables and charts |
 | [sql](sql/) · [validation](validation/) | Schema, views, business queries and reproducible checks |
-| [powerbi](powerbi/) · [screenshots](screenshots/) | PBIP, report definitions, semantic model and full-size captures |
+| [powerbi](powerbi/) · [screenshots](screenshots/) | [DAX reference](powerbi/DAX-Measures.md) and full-size captures |
 | [excel](excel/) · [docs](docs/) | Simulator, KPI dictionary, source contracts and reconciliation evidence |
 
 ### Data attribution

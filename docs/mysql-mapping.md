@@ -12,7 +12,7 @@ This check establishes aggregate parity. Row-level identity, view calculations a
 
 ## Semantic model and filter direction
 
-The [pipeline overview](../README.md#data-and-architecture) shows the two analytical paths. In the imported model, arrows below follow filters from the unique key to the many side. The dotted delivery-date path is inactive by default. The model also contains automatic date helpers for cohort and promised dates. See the [relationship definitions](../powerbi/DecisionOS.SemanticModel/definition/relationships.tmdl).
+The [pipeline overview](../README.md#data-and-architecture) shows the two analytical paths. In the imported model, arrows below follow filters from the unique key to the many side. The dotted delivery-date path is inactive by default. The model also contains automatic date helpers for cohort and promised dates. See the [DAX reference](../powerbi/DAX-Measures.md) for calculations by table.
 
 ```mermaid
 flowchart LR

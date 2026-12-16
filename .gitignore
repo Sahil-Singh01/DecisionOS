@@ -26,3 +26,7 @@ __pycache__/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Keep the full report local
+/powerbi/*
+!/powerbi/DAX-Measures.md
