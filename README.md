@@ -6,7 +6,7 @@
 
 **Should a marketplace pay to prevent late deliveries?** I analysed 99,441 Olist orders and found a two-star review gap between late and on-time deliveries. I would hold funding and investigate Rio de Janeiro first. Even the highest state late rate fell short of the proposed intervention’s break-even point.
 
-[Executive brief](docs/executive-brief.md) · [State economics](docs/delivery-economics.md) · [Dashboard tour](#dashboard-tour) · [Excel simulator](#excel-business-scenario-simulator) · [Validation](#validation-and-limitations) · [Setup](docs/setup.md)
+**[Download the Power BI dashboard](https://raw.githubusercontent.com/Sahil-Singh01/DecisionOS/main/powerbi/DecisionOS.pbix)** · [Executive brief](docs/executive-brief.md) · [State economics](docs/delivery-economics.md) · [Dashboard tour](#dashboard-tour) · [Excel simulator](#excel-business-scenario-simulator) · [Validation](#validation-and-limitations) · [Setup](docs/setup.md)
 
 ![Executive Overview with delivered merchandise, placed orders, on-time deliveries and review scores](screenshots/dashboard/Executive%20Overview.png)
 
@@ -99,7 +99,7 @@ For the review analysis, I averaged valid responses within each order and retain
 
 ## Dashboard tour
 
-Explore the eight pages through the screenshots below. The [50 DAX measures](powerbi/DAX-Measures.md) show how I calculated the metrics behind the visuals. The screenshots are static.
+Open DecisionOS.pbix in Power BI Desktop for Windows. The imported snapshot works offline without a refresh. Use Ctrl+click on sidebar buttons in edit mode, or explore all eight pages below. The [50 DAX measures](powerbi/DAX-Measures.md) show how I calculated the metrics behind the visuals. The screenshots are static.
 
 ### 01 · Executive Overview
 
@@ -207,9 +207,9 @@ The first purchase in this dataset may miss earlier purchases. Recent cohorts ha
 |---|---|
 | [notebooks](notebooks/) · [outputs](outputs/) | Python analyses, summary tables and charts |
 | [sql](sql/) · [validation](validation/) | Schema, views, business queries and reproducible checks |
-| [powerbi](powerbi/) · [screenshots](screenshots/) | [DAX reference](powerbi/DAX-Measures.md) and full-size captures |
+| [powerbi](powerbi/) · [screenshots](screenshots/) | [Standalone dashboard](powerbi/DecisionOS.pbix), [DAX reference](powerbi/DAX-Measures.md) and full-size captures |
 | [excel](excel/) · [docs](docs/) | Simulator, KPI dictionary, source contracts and reconciliation evidence |
 
 ### Data attribution
 
-I used the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). I joined, filtered, translated, aggregated and visualised the data for this noncommercial portfolio. I share the adapted data in the outputs, evidence, screenshots and workbook under the same terms. Please credit Olist, indicate changes and preserve the licence when sharing adaptations. Olist has not endorsed this analysis.
+I used the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). I joined, filtered, translated, aggregated and visualised the data for this noncommercial portfolio. I share the adapted data in the outputs, evidence, screenshots, workbook and embedded Power BI snapshot under the same terms. Please credit Olist, indicate changes and preserve the licence when sharing adaptations. In the public dashboard, I replaced one seller city containing contact information with “Unknown”. No other imported values changed. Olist has not endorsed this analysis.
